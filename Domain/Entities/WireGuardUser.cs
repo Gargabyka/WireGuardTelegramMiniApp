@@ -25,4 +25,15 @@ public class WireGuardUser : IEntity
 	public virtual TelegramUser Telegram { get; set; }
 
 	public virtual WireGuardPeer Peer { get; set; }
+
+	public static WireGuardUser Create(TelegramUser user, WireGuardPeer peer)
+	{
+		return new WireGuardUser
+		{
+			TelegramUserId = user.Id,
+			PeerId = peer.Id,
+			Telegram = user,
+			Peer = peer,
+		};
+	}
 }

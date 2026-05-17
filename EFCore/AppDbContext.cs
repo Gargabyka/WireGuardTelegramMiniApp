@@ -16,6 +16,8 @@ public class AppDbContext : DbContext
 
 	public DbSet<WireGuardUser> WireGuardUsers { get; set; }
 
+	public DbSet<WireGuardPeerDailyTraffic> WireGuardPeerDailyTraffics { get; set; }
+
 	protected override void OnModelCreating(ModelBuilder modelBuilder)
 	{
 		modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);

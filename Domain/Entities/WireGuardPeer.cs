@@ -1,5 +1,4 @@
 ﻿using Domain.Interfaces;
-using Domain.Models;
 
 namespace Domain.Entities;
 
@@ -31,7 +30,7 @@ public class WireGuardPeer : IEntity
 	/// <summary>
 	/// Адрес
 	/// </summary>
-	public	string Address { get; set; }
+	public string Address { get; set; }
 
 	/// <summary>
 	/// Публичный ключ
@@ -43,12 +42,22 @@ public class WireGuardPeer : IEntity
 	/// </summary>
 	public DateOnly CreatedAt { get; set; }
 
-	public void Update(WireguardClient client)
+	public static WireGuardPeer Create(
+		Guid wireGuardId,
+		string name,
+		bool isEnabled,
+		string address,
+		string publicKey,
+		DateTimeOffset createdAt)
 	{
-		Name = client.Name;
-		Address = client.Address;
-		CreatedAt = client.CreatedAt;
-		IsEnabled = client.Enabled;
-		PublicKey = client.PublicKey;
+		return new WireGuardPeer
+		{
+			WireGuardId = wireGuardId,
+			Name = name,
+			IsEnabled = isEnabled,
+			Address = address,
+			PublicKey = publicKey,
+			CreatedAt = DateOnly.FromDateTime(createdAt.DateTime),
+		};
 	}
 }
